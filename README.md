@@ -1,7 +1,5 @@
 # IR Obstacle Detection with Email Notification
 
-![Build](https://github.com/<your-username>/IR-Based-Obstacle-Detection-with-Email-Notification/actions/workflows/build.yml/badge.svg)
-
 A bi-directional visitor counter that emails you. Two IR sensors across a doorway tell an
 Arduino Uno who is coming in and who is going out. The count shows on a 16x2 LCD, and a
 NodeMCU (ESP8266) sends an email for every event over Wi-Fi. It can also log the count to ThingSpeak.
