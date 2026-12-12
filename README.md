@@ -1,4 +1,4 @@
-# IR Obstacle Detection with Email Notification
+# IR-Visitor-Counter-Email-Alerts
 
 A bi-directional visitor counter that emails you. Two IR sensors across a doorway tell an
 Arduino Uno who is coming in and who is going out. The count shows on a 16x2 LCD, and a
