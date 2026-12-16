@@ -23,6 +23,8 @@
 
 #include <ESP8266WiFi.h>
 #include <ESP8266WiFiMulti.h>
+#include <ESP8266WebServer.h>
+#include <ESP8266mDNS.h>
 #include <WiFiClientSecure.h>
 #include <EMailSender.h>
 
@@ -45,6 +47,7 @@ const unsigned long WIFI_RETRY_GAP_MS          = 10000UL;
 // -----------------------------------------------------------------------------
 
 ESP8266WiFiMulti wifiMulti;
+ESP8266WebServer webServer(80);
 EMailSender emailSend(SENDER_EMAIL, SENDER_APP_PASS);
 
 char lineBuf[LINE_BUF_SIZE];
@@ -52,6 +55,11 @@ size_t lineLen = 0;
 
 bool emailEnabled = true;
 bool thingspeakEnabled = true;
+bool mdnsStarted = false;
+
+long currentCount = 0;
+String lastEventLabel = "none";
+bool hasEvents = false;
 
 // Latest event waiting to be emailed / uploaded.
 struct Event {
@@ -89,6 +97,10 @@ bool ensureWiFi() {
   if (wifiMulti.run(5000) == WL_CONNECTED) {
     Serial.print(F("Back online, IP: "));
     Serial.println(WiFi.localIP());
+    if (!mdnsStarted && MDNS.begin("visitor-counter")) {
+      MDNS.addService("http", "tcp", 80);
+      mdnsStarted = true;
+    }
     return true;
   }
   Serial.println(F("Reconnect failed, will try again later."));
@@ -191,6 +203,10 @@ void handleLine(const char *raw) {
   Serial.print(F("Event: "));
   Serial.println(line);
 
+  currentCount = ev.count;
+  lastEventLabel = ev.isEntry ? "entered" : "exited";
+  hasEvents = true;
+
   if (emailEnabled) {
     if (emailPending) {
       emailMerged++;      // an older event was still waiting, fold it in
@@ -242,6 +258,55 @@ void readSerial() {
   }
 }
 
+void handleStatusJson() {
+  String json = "{";
+  json += "\"app\":\"visitor-counter\"";
+  json += ",\"count\":" + String(currentCount);
+  json += ",\"lastEvent\":\"" + lastEventLabel + "\"";
+  json += ",\"hasEvents\":" + String(hasEvents ? "true" : "false");
+  json += ",\"wifiConnected\":" + String(WiFi.status() == WL_CONNECTED ? "true" : "false");
+  json += ",\"ip\":\"" + WiFi.localIP().toString() + "\"";
+  json += ",\"emailEnabled\":" + String(emailEnabled ? "true" : "false");
+  json += ",\"thingspeakEnabled\":" + String(thingspeakEnabled ? "true" : "false");
+  json += ",\"uptimeMs\":" + String(millis());
+  json += "}";
+  webServer.send(200, "application/json", json);
+}
+
+void handleRoot() {
+  String html = F("<!doctype html><html><head><meta charset='utf-8'>"
+                  "<meta name='viewport' content='width=device-width,initial-scale=1'>"
+                  "<meta http-equiv='refresh' content='5'>"
+                  "<title>IR Visitor Counter</title>"
+                  "<style>body{font-family:system-ui,sans-serif;max-width:520px;margin:2rem auto;padding:0 1rem;color:#1f2937}"
+                  ".card{border:1px solid #e5e7eb;border-radius:12px;padding:1.25rem;background:#f9fafb}"
+                  ".count{font-size:3rem;font-weight:700;margin:.25rem 0}"
+                  "dt{font-weight:600;margin-top:.5rem}dd{margin-left:0;color:#4b5563}</style></head><body>"
+                  "<h1>IR Visitor Counter</h1><div class='card'>"
+                  "<div>Current Count</div><div class='count'>");
+  html += String(currentCount);
+  html += F("</div><dl><dt>Last Event</dt><dd>");
+  html += hasEvents ? lastEventLabel : String("waiting for first event");
+  html += F("</dd><dt>Email Alerts</dt><dd>");
+  html += emailEnabled ? String("enabled") : String("disabled (configure secrets.h)");
+  html += F("</dd><dt>ThingSpeak</dt><dd>");
+  html += thingspeakEnabled ? String("enabled") : String("disabled");
+  html += F("</dd><dt>Device IP</dt><dd>");
+  html += WiFi.localIP().toString();
+  html += F("</dd></dl><p><a href='/status.json'>/status.json</a></p></div></body></html>");
+  webServer.send(200, "text/html; charset=utf-8", html);
+}
+
+void startWebInterface() {
+  webServer.on("/", handleRoot);
+  webServer.on("/status.json", handleStatusJson);
+  webServer.begin();
+  if (WiFi.status() == WL_CONNECTED && MDNS.begin("visitor-counter")) {
+    MDNS.addService("http", "tcp", 80);
+    mdnsStarted = true;
+  }
+}
+
 void setup() {
   Serial.setRxBufferSize(512);   // sending an email takes seconds; keep events that arrive meanwhile
   Serial.begin(UART_BAUD_RATE);
@@ -275,7 +340,12 @@ void setup() {
     Serial.print(WiFi.SSID());
     Serial.print(F(", IP "));
     Serial.println(WiFi.localIP());
+    startWebInterface();
+    Serial.print(F("Web dashboard: http://"));
+    Serial.print(WiFi.localIP());
+    Serial.println(F("/ (or http://visitor-counter.local/)"));
   } else {
+    startWebInterface();
     Serial.println(F("Not connected yet, will keep retrying when an event comes in."));
   }
 }
@@ -283,4 +353,8 @@ void setup() {
 void loop() {
   readSerial();
   serviceQueues();
+  webServer.handleClient();
+  if (mdnsStarted) {
+    MDNS.update();
+  }
 }

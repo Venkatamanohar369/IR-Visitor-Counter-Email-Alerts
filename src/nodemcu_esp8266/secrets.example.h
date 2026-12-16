@@ -4,7 +4,7 @@
 //   macOS / Linux:  cp secrets.example.h secrets.h
 //   Windows:        copy secrets.example.h secrets.h
 //
-// (scripts/setup.sh and scripts/setup.ps1 do this copy for you.)
+// (Running `python run.py config` or `python run.py setup` handles this for you.)
 
 #ifndef SECRETS_H
 #define SECRETS_H
@@ -24,6 +24,7 @@
 // Leave the placeholder as it is if you don't want cloud logging;
 // the sketch notices and simply skips it.
 #define THINGSPEAK_WRITE_API_KEY "<YOUR_THINGSPEAK_WRITE_API_KEY>"
+#define THINGSPEAK_CHANNEL_ID    "<YOUR_THINGSPEAK_CHANNEL_ID>"
 
 // ---- Optional tuning (uncomment to change) ----
 // Minimum gap between two emails. Events that happen inside the gap are

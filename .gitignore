@@ -35,6 +35,7 @@ credentials.h
 __pycache__/
 *.pyc
 *.pyo
+.pytest_cache/
 
 # OS Generated Files
 .DS_Store

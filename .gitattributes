@@ -1,0 +1,5 @@
+# Keep cross-platform line endings consistent in Git and ZIP exports
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.bat text eol=crlf

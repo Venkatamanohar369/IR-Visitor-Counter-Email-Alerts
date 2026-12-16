@@ -22,7 +22,7 @@ build uses an ESP8266 and no relay.
 
 - `src/nodemcu_esp8266/` started from the sketch in the report's appendix. It has since been
   reworked: credentials moved to `secrets.h`, line-based serial reading, a Wi-Fi reconnect check,
-  email batching and a ThingSpeak rate limit.
+  email batching, a ThingSpeak rate limit, and a local HTTP status dashboard (`/` and `/status.json`).
 - `src/arduino_uno/` is a rewrite. The original Uno sketch was lost, so this one was written
   from scratch to match what the hardware does and the messages in `images/working2.jpg`.
 

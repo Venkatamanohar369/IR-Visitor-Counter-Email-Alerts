@@ -1,10 +1,22 @@
-name: Build sketches
+name: Build and test
 
 on:
   push:
   pull_request:
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run CLI and helper unit tests
+        run: python3 run.py test
+
   compile:
     runs-on: ubuntu-latest
     steps:
@@ -20,10 +32,5 @@ jobs:
           arduino-cli core install arduino:avr esp8266:esp8266
           arduino-cli lib install LiquidCrystal EMailSender
 
-      - name: Compile Arduino Uno sketch
-        run: arduino-cli compile --fqbn arduino:avr:uno src/arduino_uno
-
-      - name: Compile NodeMCU sketch (using the template secrets)
-        run: |
-          cp src/nodemcu_esp8266/secrets.example.h src/nodemcu_esp8266/secrets.h
-          arduino-cli compile --fqbn esp8266:esp8266:nodemcuv2 src/nodemcu_esp8266
+      - name: Compile both sketches via unified CLI
+        run: python3 run.py build
