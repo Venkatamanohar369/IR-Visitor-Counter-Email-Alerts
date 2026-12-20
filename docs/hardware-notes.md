@@ -40,5 +40,7 @@ build uses an ESP8266 and no relay.
 
 ## Not done yet
 
+Tracked with other open ideas in [ROADMAP.md](ROADMAP.md):
+
 - A proper circuit diagram (schematic) image.
 - Whether the original PCB already had a level shifter on the UART line was never checked.
