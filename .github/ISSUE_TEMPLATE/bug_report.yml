@@ -1,0 +1,70 @@
+name: Bug report
+description: Report a bug in the Arduino Uno sketch, NodeMCU firmware, or Python CLI.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! Please **never paste real Wi-Fi passwords, Gmail App Passwords, or ThingSpeak API keys** here.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected component
+      options:
+        - Arduino Uno sketch (src/arduino_uno/)
+        - NodeMCU ESP8266 sketch (src/nodemcu_esp8266/)
+        - Unified Python CLI (run.py / scripts/)
+        - Documentation / Wiring guide
+        - CI / Build workflow
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Describe the bug
+      description: What happened, and what did you expect to happen instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Commands run, wiring setup, or sequence of events that triggers the bug.
+      placeholder: |
+        1. Run `python run.py ...`
+        2. Trigger IR sensor 1 then sensor 2
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version, arduino-cli/Arduino IDE version, board/core versions.
+      placeholder: |
+        - OS: Windows 11 / Ubuntu 24.04 / macOS 15
+        - Python: 3.12
+        - arduino-cli / IDE:
+        - ESP8266 core:
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Serial Monitor / CLI output
+      description: Paste any relevant output (remove personal emails, IPs if private, and all credentials).
+      render: text
+
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Pre-submit check
+      options:
+        - label: I confirmed no passwords, Gmail App Passwords, or API keys are included in this report.
+          required: true

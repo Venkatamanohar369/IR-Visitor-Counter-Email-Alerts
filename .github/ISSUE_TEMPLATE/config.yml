@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Wiring Guide & Pinout
+    url: https://github.com/Venkatamanohar369/IR-Visitor-Counter-Email-Alerts/blob/main/docs/wiring.md
+    about: Pin assignments, 5 V → 3.3 V voltage divider diagram, and flashing tips.
+  - name: Project Roadmap
+    url: https://github.com/Venkatamanohar369/IR-Visitor-Counter-Email-Alerts/blob/main/docs/ROADMAP.md
+    about: Open ideas and good first issues welcoming contributions.

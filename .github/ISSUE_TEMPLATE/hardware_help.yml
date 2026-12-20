@@ -1,0 +1,44 @@
+name: Hardware / wiring help
+description: Ask for help with IR sensor calibration, 16x2 LCD wiring, voltage divider, or flashing issues.
+title: "[Help]: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before posting, double-check [docs/wiring.md](https://github.com/Venkatamanohar369/IR-Visitor-Counter-Email-Alerts/blob/main/docs/wiring.md) and the **Troubleshooting** table in the README. Do **not** post real credentials or `secrets.h`.
+
+  - type: textarea
+    id: issue
+    attributes:
+      label: What isn't working?
+      description: E.g., LCD shows blocks, upload times out, NodeMCU won't connect to 2.4 GHz Wi-Fi, IR sensor always triggers.
+    validations:
+      required: true
+
+  - type: textarea
+    id: setup
+    attributes:
+      label: Your hardware setup
+      description: Breadboard or PCB, power source, resistors used on Uno TX → NodeMCU RX, sensor model.
+    validations:
+      required: true
+
+  - type: textarea
+    id: tried
+    attributes:
+      label: What have you already tried?
+      placeholder: |
+        - Disconnected TX/RX wire before uploading
+        - Adjusted IR sensor potentiometer
+        - Ran `python run.py doctor`
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Pre-submit check
+      options:
+        - label: I confirmed no passwords, Gmail App Passwords, or API keys are included.
+          required: true
