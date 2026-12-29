@@ -5,13 +5,7 @@
 **A bi-directional people & obstacle counter powered by Arduino Uno and NodeMCU (ESP8266) — live 16x2 LCD readout, instant Gmail SMTP alerts, local Wi-Fi status dashboard, and optional ThingSpeak logging.**
 
 [![Build and Test](https://github.com/Venkatamanohar369/IR-Visitor-Counter-Email-Alerts/actions/workflows/build.yml/badge.svg)](https://github.com/Venkatamanohar369/IR-Visitor-Counter-Email-Alerts/actions/workflows/build.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Hardware: Arduino Uno + ESP8266](https://img.shields.io/badge/Hardware-Arduino%20Uno%20%2B%20NodeMCU%20ESP8266-00979D?logo=arduino&logoColor=white)](docs/wiring.md)
-[![CLI: Python 3.8+](https://img.shields.io/badge/CLI-Python%203.8%2B%20(stdlib)-3776AB?logo=python&logoColor=white)](#get--run)
-
-[![GitHub Stars](https://img.shields.io/github/stars/Venkatamanohar369/IR-Visitor-Counter-Email-Alerts?style=social)](https://github.com/Venkatamanohar369/IR-Visitor-Counter-Email-Alerts/stargazers)
-[![GitHub Forks](https://img.shields.io/github/forks/Venkatamanohar369/IR-Visitor-Counter-Email-Alerts?style=social)](https://github.com/Venkatamanohar369/IR-Visitor-Counter-Email-Alerts/network/members)
-[![GitHub Issues](https://img.shields.io/github/issues/Venkatamanohar369/IR-Visitor-Counter-Email-Alerts)](https://github.com/Venkatamanohar369/IR-Visitor-Counter-Email-Alerts/issues)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 [**Watch Demo Video**](https://youtube.com/shorts/PW4oKdwcaw4) · [**Quick Start**](#get--run) · [**Wiring Guide**](docs/wiring.md) · [**Roadmap**](docs/ROADMAP.md) · [**Contributing**](CONTRIBUTING.md)
 
@@ -64,16 +58,7 @@ Built for makers, students, and small venues looking for a low-cost, open-source
 
 ## How It Works
 
-```text
-2x LM393 IR Sensors --> Arduino Uno (debounce + FSM) --> 16x2 LCD + Entry/Exit LEDs
-                             |
-                             | UART 9600 baud (newline-delimited) via 1k/2k divider
-                             v
-                       NodeMCU ESP8266 (Wi-Fi)
-                         ├──> Gmail SMTP alerts (batched every 10 s)
-                         ├──> Local Web Dashboard (/ & /status.json via mDNS)
-                         └──> ThingSpeak cloud chart (optional, every 16 s)
-```
+![IR Visitor Counter System Dataflow](docs/diagrams/system-dataflow.svg)
 
 1. **Sensor 1 → Sensor 2** registers an **entry** (`visitorCount++`), pulses the entry LED, updates the LCD, and transmits `PERSON_HAVE_ENTERED COUNT:<n>`.
 2. **Sensor 2 → Sensor 1** registers an **exit** (clamped at `0`), pulses the exit LED, updates the LCD, and transmits `PERSON_HAVE_EXITED COUNT:<n>`.
@@ -240,9 +225,7 @@ Additional project background and lessons learned are documented in [docs/hardwa
 - **No EEPROM persistence:** The visitor count resets to `0` after a power cycle.
 - **Schematic pending:** Pin tables and ASCII voltage-divider wiring are complete in [docs/wiring.md](docs/wiring.md); a KiCad/Fritzing schematic image is tracked as an open contributor task in [docs/ROADMAP.md](docs/ROADMAP.md).
 
-## Community, Roadmap & Support
-
-If this project helped you build your own IoT counter or learn Arduino + ESP8266 communication, consider giving it a **star** or **fork** so more makers can find it!
+## Contributing, Roadmap & Support
 
 - **Found a bug or need wiring help?** Open an issue using the [issue templates](https://github.com/Venkatamanohar369/IR-Visitor-Counter-Email-Alerts/issues/new/choose).
 - **Want to contribute?** Check out [docs/ROADMAP.md](docs/ROADMAP.md) for beginner-to-advanced ideas (KiCad schematic, MQTT/Home Assistant support, persistent storage, host C++ tests, enclosure STLs) and read [CONTRIBUTING.md](CONTRIBUTING.md).

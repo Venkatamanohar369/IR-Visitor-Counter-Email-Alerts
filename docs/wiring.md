@@ -24,17 +24,11 @@ If your Entry/Exit are swapped, swap the two sensor pin constants in the sketch.
 
 ## Uno TX to NodeMCU RX (5 V to 3.3 V)
 
-The Uno talks at 5 V, the ESP8266 pins only tolerate 3.3 V. Put a divider on that one wire:
+The Uno talks at 5 V, the ESP8266 pins only tolerate 3.3 V. Put a divider on that one wire (`1 kΩ` series + `2 kΩ` to `GND`; two `1 kΩ` in series works as `2 kΩ`):
 
-```text
-Uno TX (D1) ---[ 1k ]---+---> NodeMCU RX
-                        |
-                      [ 2k ]
-                        |
-                       GND
-```
+![Uno TX to NodeMCU RX 5V-to-3.33V Voltage Divider](diagrams/uart-voltage-divider.svg)
 
-(2 x 1k in series works as the 2k.) The NodeMCU's own TX does not need to go back to the Uno.
+The NodeMCU's own TX does not need to go back to the Uno.
 
 ## Power
 
