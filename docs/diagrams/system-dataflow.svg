@@ -1,79 +1,224 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-label="IR Visitor Counter — Dual-MCU Sensing &amp; Notification Architecture">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 465" width="1060" height="465" role="img" aria-label="IR Visitor Counter — Dual-MCU Hardware &amp; Alert Architecture">
+<defs>
+<linearGradient id="hdr-grad" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0%" stop-color="#042F2E"/>
+  <stop offset="58%" stop-color="#0F766E"/>
+  <stop offset="100%" stop-color="#2563EB"/>
+</linearGradient>
+<linearGradient id="canvas-bg" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0%" stop-color="#F8FAFC"/>
+  <stop offset="100%" stop-color="#F1F5F9"/>
+</linearGradient>
+<filter id="shadow" x="-12%" y="-12%" width="124%" height="132%">
+  <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.09"/>
+</filter>
+<filter id="shadow-sm" x="-10%" y="-10%" width="120%" height="130%">
+  <feDropShadow dx="0" dy="1.5" stdDeviation="2.2" flood-color="#0F172A" flood-opacity="0.08"/>
+</filter>
+<filter id="glow-hdr" x="-20%" y="-20%" width="140%" height="140%">
+  <feGaussianBlur stdDeviation="24"/>
+</filter>
+<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+  <circle cx="2" cy="2" r="1" fill="#CBD5E1" opacity="0.6"/>
+</pattern>
+<clipPath id="card-clip">
+  <rect x="0" y="0" width="1060" height="465" rx="16"/>
+</clipPath>
+<linearGradient id="g-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+<linearGradient id="g-indigo" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#3730A3"/></linearGradient>
+<linearGradient id="g-violet" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#5B21B6"/></linearGradient>
+<linearGradient id="g-teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0D9488"/><stop offset="100%" stop-color="#0F766E"/></linearGradient>
+<linearGradient id="g-cyan" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0891B2"/><stop offset="100%" stop-color="#0E7490"/></linearGradient>
+<linearGradient id="g-emerald" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#047857"/></linearGradient>
+<linearGradient id="g-green" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#16A34A"/><stop offset="100%" stop-color="#15803D"/></linearGradient>
+<linearGradient id="g-amber" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#D97706"/><stop offset="100%" stop-color="#B45309"/></linearGradient>
+<linearGradient id="g-orange" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#EA580C"/><stop offset="100%" stop-color="#C2410C"/></linearGradient>
+<linearGradient id="g-red" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#DC2626"/><stop offset="100%" stop-color="#B91C1C"/></linearGradient>
+<linearGradient id="g-rose" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E11D48"/><stop offset="100%" stop-color="#BE123C"/></linearGradient>
+<linearGradient id="g-slate" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#334155"/><stop offset="100%" stop-color="#1E293B"/></linearGradient>
+<linearGradient id="g-sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0284C7"/><stop offset="100%" stop-color="#0369A1"/></linearGradient>
+<linearGradient id="g-pink" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#DB2777"/><stop offset="100%" stop-color="#BE185D"/></linearGradient>
 
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155" />
-    </marker>
-    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2563EB" />
-    </marker>
-    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0D9488" />
-    </marker>
-    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#DC2626" />
-    </marker>
-    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D97706" />
-    </marker>
-    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748B" />
-    </marker>
-    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#F1F5F9" stroke-width="1"/>
-    </pattern>
-  </defs>
-  <rect x="0.75" y="0.75" width="958.5" height="358.5" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
-  <rect x="1" y="1" width="958" height="358" rx="12" fill="url(#grid)" opacity="0.65" />
-  <rect x="24" y="20" width="5" height="36" rx="2.5" fill="#2563EB" />
-  <text x="38" y="36" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0F172A">IR Visitor Counter — Dual-MCU Sensing &amp; Notification Architecture</text>
-  <text x="38" y="54" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Deterministic IR direction FSM on Arduino Uno coupled via level-shifted 9600-baud UART to ESP8266 Wi-Fi</text>
-  <line x1="24" y1="68" x2="936" y2="68" stroke="#E2E8F0" stroke-width="1" />
-  <rect x="32" y="134" width="190" height="88" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5" />
-  <rect x="32" y="140" width="4" height="76" rx="2" fill="#D97706" />
-  <text x="129.0" y="167.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#92400E">2x LM393 IR Sensors</text>
-  <text x="129.0" y="182.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">Sensor 1 (D2) · Sensor 2 (D3)</text>
-  <text x="129.0" y="197.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">50ms debounce · 3000ms FSM</text>
-  <rect x="268" y="124" width="210" height="108" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
-  <rect x="268" y="130" width="4" height="96" rx="2" fill="#2563EB" />
-  <rect x="419.0" y="131" width="51.0" height="16" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1" />
-  <text x="444.5" y="142.5" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="9" font-weight="700" fill="#1E3A8A">5V MCU</text>
-  <text x="375.0" y="159.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1E3A8A">Arduino Uno (ATmega328P)</text>
-  <text x="375.0" y="174.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">Directional Entry/Exit FSM</text>
-  <text x="375.0" y="189.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">Clamped visitorCount &gt;= 0</text>
-  <text x="375.0" y="204.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">5V TX (D1) -&gt; 1k/2k Divider</text>
-  <rect x="268" y="266" width="210" height="62" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="1.5" />
-  <rect x="268" y="272" width="4" height="50" rx="2" fill="#475569" />
-  <text x="375.0" y="286.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">16x2 LCD + Status LEDs</text>
-  <text x="375.0" y="301.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">Padded 16-char writes (no flicker)</text>
-  <text x="375.0" y="316.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">Entry (D4) / Exit (D5) 500ms pulse</text>
-  <rect x="542" y="136" width="174" height="84" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5" />
-  <rect x="542" y="142" width="4" height="72" rx="2" fill="#0D9488" />
-  <text x="631.0" y="167.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#115E59">NodeMCU ESP8266</text>
-  <text x="631.0" y="182.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">3.3V RX Line Parser</text>
-  <text x="631.0" y="197.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">Auto Wi-Fi Reconnect</text>
-  <rect x="766" y="94" width="166" height="68" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5" />
-  <rect x="766" y="100" width="4" height="56" rx="2" fill="#DC2626" />
-  <text x="851.0" y="117.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#991B1B">Gmail SMTP Alerts</text>
-  <text x="851.0" y="132.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">Batched every 10 s</text>
-  <text x="851.0" y="147.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">EMailSender TLS</text>
-  <rect x="766" y="178" width="166" height="68" rx="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5" />
-  <rect x="766" y="184" width="4" height="56" rx="2" fill="#16A34A" />
-  <text x="851.0" y="201.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#166534">Local Web Dashboard</text>
-  <text x="851.0" y="216.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">visitor-counter.local</text>
-  <text x="851.0" y="231.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">/ &amp; /status.json</text>
-  <rect x="766" y="262" width="166" height="68" rx="8" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5" />
-  <rect x="766" y="268" width="4" height="56" rx="2" fill="#7C3AED" />
-  <text x="851.0" y="285.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#4C1D95">ThingSpeak Cloud</text>
-  <text x="851.0" y="300.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">Optional HTTP API</text>
-  <text x="851.0" y="315.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">Rate-limited 16 s</text>
-  <path d="M 222.0 178.0 L 268.0 178.0" fill="none" stroke="#D97706" stroke-width="1.6" marker-end="url(#arrow-amber)" />
-  <path d="M 373.0 232.0 L 373.0 266.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow-muted)" />
-  <path d="M 478.0 178.0 L 542.0 178.0" fill="none" stroke="#2563EB" stroke-width="1.6" marker-end="url(#arrow-blue)" />
-  <rect x="476.0" y="138.0" width="68.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
-  <text x="510.0" y="149.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#2563EB">9600 UART</text>
-  <text x="510.0" y="161.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#2563EB">(3.3V)</text>
-  <path d="M 716.0 154.0 L 742.0 154.0 L 742.0 128.0 L 766.0 128.0" fill="none" stroke="#DC2626" stroke-width="1.6" marker-end="url(#arrow-red)" />
-  <path d="M 716.0 178.0 L 766.0 212.0" fill="none" stroke="#16A34A" stroke-width="1.6" marker-end="url(#arrow)" />
-  <path d="M 716.0 202.0 L 742.0 202.0 L 742.0 296.0 L 766.0 296.0" fill="none" stroke="#7C3AED" stroke-width="1.6" marker-end="url(#arrow)" />
+<marker id="arr-slate" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#334155"/></marker>
+<marker id="arr-blue" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#2563EB"/></marker>
+<marker id="arr-teal" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#0D9488"/></marker>
+<marker id="arr-red" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#DC2626"/></marker>
+<marker id="arr-amber" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#D97706"/></marker>
+<marker id="arr-violet" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#7C3AED"/></marker>
+<marker id="arr-emerald" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#059669"/></marker>
+<marker id="arr-indigo" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#4F46E5"/></marker>
+<marker id="arr-rose" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#E11D48"/></marker>
+<marker id="arr-orange" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#EA580C"/></marker>
+<marker id="arr-cyan" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#0891B2"/></marker>
+<marker id="arr-muted" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#64748B"/></marker>
+<marker id="arr-sky" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#0284C7"/></marker>
+
+
+</defs>
+<rect x="1" y="1" width="1058" height="463" rx="16" fill="url(#canvas-bg)" stroke="#CBD5E1" stroke-width="1.6"/>
+<rect x="1" y="88" width="1058" height="376" fill="url(#dots)" opacity="0.85"/>
+<g clip-path="url(#card-clip)">
+  <rect x="0" y="0" width="1060" height="88" fill="url(#hdr-grad)"/>
+  <circle cx="990" cy="12" r="78" fill="#FFFFFF" fill-opacity="0.07"/>
+  <circle cx="1042" cy="76" r="54" fill="#FFFFFF" fill-opacity="0.06"/>
+  <circle cx="910" cy="84" r="32" fill="#FFFFFF" fill-opacity="0.05"/>
+  <rect x="28" y="16" width="229.2" height="19" rx="9.5" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="142.6" y="29" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.2" font-weight="700" fill="#FFFFFF" letter-spacing="0.9">HARDWARE + IoT ARCHITECTURE</text>
+  <rect x="961.6" y="22" width="70.4" height="24" rx="12" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="1"/><text x="996.8" y="38" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="700" fill="#F8FAFC" letter-spacing="0.5">FIG 1.0</text>
+  <text x="28" y="55" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="800" fill="#FFFFFF" letter-spacing="-0.2">IR Visitor Counter — Dual-MCU Hardware &amp; Alert Architecture</text>
+  <text x="28" y="75" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="500" fill="#E2E8F0">2× LM393 IR beam sensors → Arduino Uno direction FSM → 1kΩ/2kΩ level-shifted 9600-baud UART → NodeMCU ESP8266 Wi-Fi</text>
+  <rect x="0" y="85" width="1060" height="3" fill="#FFFFFF" fill-opacity="0.22"/>
+</g>
+<rect x="24" y="114" width="196" height="200" rx="12" fill="#FFFBEB" fill-opacity="0.4" stroke="#D97706" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="38" y="104" width="134.4" height="20" rx="10" fill="url(#g-amber)" filter="url(#shadow-sm)"/>
+<text x="105.2" y="117.5" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.2" font-weight="700" fill="#FFFFFF" letter-spacing="0.6">IR SENSING STAGE</text>
+<rect x="38" y="138" width="168" height="70" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5" filter="url(#shadow)"/>
+<path d="M 38.5 147 Q 38.5 138.5 47 138.5 L 197 138.5 Q 205.5 138.5 205.5 147 L 205.5 163 L 38.5 163 Z" fill="url(#g-amber)"/>
+<g transform="translate(47.0,142.5) scale(1.000)"><path d="M1.5 8S4 3.8 8 3.8 14.5 8 14.5 8 12 12.2 8 12.2 1.5 8 1.5 8z" fill="none" stroke="#FFFFFF" stroke-width="1.4"/><circle cx="8" cy="8" r="2" fill="#FFFFFF"/></g>
+<text x="68" y="154.6" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="700" fill="#FFFFFF">IR Sensor 1 (Entry)</text>
+<rect x="39" y="163" width="166" height="44" rx="9" fill="#FFFBEB" fill-opacity="0.42"/>
+<text x="122.0" y="181.0" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#92400E">LM393 Comparator</text>
+<text x="122.0" y="197.0" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="500" fill="#334155">OUT → Uno D2 (5V)</text>
+<rect x="38" y="224" width="168" height="70" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5" filter="url(#shadow)"/>
+<path d="M 38.5 233 Q 38.5 224.5 47 224.5 L 197 224.5 Q 205.5 224.5 205.5 233 L 205.5 249 L 38.5 249 Z" fill="url(#g-orange)"/>
+<g transform="translate(47.0,228.5) scale(1.000)"><path d="M1.5 8S4 3.8 8 3.8 14.5 8 14.5 8 12 12.2 8 12.2 1.5 8 1.5 8z" fill="none" stroke="#FFFFFF" stroke-width="1.4"/><circle cx="8" cy="8" r="2" fill="#FFFFFF"/></g>
+<text x="68" y="240.6" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="700" fill="#FFFFFF">IR Sensor 2 (Exit)</text>
+<rect x="39" y="249" width="166" height="44" rx="9" fill="#FFF7ED" fill-opacity="0.42"/>
+<text x="122.0" y="267.0" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#9A3412">LM393 Comparator</text>
+<text x="122.0" y="283.0" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="500" fill="#334155">OUT → Uno D3 (5V)</text>
+<rect x="270" y="124" width="210" height="178" rx="10" fill="#0E7490" stroke="#155E75" stroke-width="2" filter="url(#shadow)"/>
+<circle cx="280" cy="134" r="3.8" fill="#F1F5F9" stroke="#FBBF24" stroke-width="1.6"/>
+<circle cx="470" cy="134" r="3.8" fill="#F1F5F9" stroke="#FBBF24" stroke-width="1.6"/>
+<circle cx="280" cy="292" r="3.8" fill="#F1F5F9" stroke="#FBBF24" stroke-width="1.6"/>
+<circle cx="470" cy="292" r="3.8" fill="#F1F5F9" stroke="#FBBF24" stroke-width="1.6"/>
+<rect x="278" y="144" width="194" height="148" rx="5" fill="none" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="359.0" y="120" width="32" height="14" rx="2" fill="#CBD5E1" stroke="#475569" stroke-width="1.3"/>
+<text x="375.0" y="207.0" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF">ARDUINO UNO</text>
+<text x="375.0" y="221.0" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.6" font-weight="600" fill="#E2E8F0">ATmega328P · 5.0V</text>
+<circle cx="270" cy="173" r="4.5" fill="#FBBF24" stroke="#78350F" stroke-width="1.2"/>
+<text x="279" y="176.2" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FEF9C3">D2 IN</text>
+<circle cx="270" cy="259" r="4.5" fill="#FBBF24" stroke="#78350F" stroke-width="1.2"/>
+<text x="279" y="262.2" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FEF9C3">D3 IN</text>
+<circle cx="480" cy="173" r="4.5" fill="#FBBF24" stroke="#78350F" stroke-width="1.2"/>
+<text x="471" y="176.2" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FEF9C3">D1 TX</text>
+<circle cx="480" cy="215" r="4.5" fill="#FBBF24" stroke="#78350F" stroke-width="1.2"/>
+<text x="471" y="218.2" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FEF9C3">D4/D5</text>
+<circle cx="480" cy="259" r="4.5" fill="#FBBF24" stroke="#78350F" stroke-width="1.2"/>
+<text x="471" y="262.2" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FEF9C3">LCD</text>
+<rect x="306" y="216" width="136" height="66" rx="6" fill="#083344" fill-opacity="0.58" stroke="#67E8F9" stroke-opacity="0.4" stroke-width="1"/>
+<text x="374" y="236" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#ECFEFF">Entry / Exit FSM</text>
+<text x="374" y="251" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#ECFEFF">50ms deb · 3s timeout</text>
+<text x="374" y="266" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#ECFEFF">Clamped count &gt;= 0</text>
+<rect x="270" y="330" width="210" height="66" rx="10" fill="#15803D" stroke="#14532D" stroke-width="2" filter="url(#shadow)"/>
+<rect x="282" y="340" width="142" height="36" rx="4" fill="#BEF264" stroke="#365314" stroke-width="1.4"/>
+<text x="353" y="355" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.6" font-weight="800" fill="#1A2E05">IN:12  OUT:05</text>
+<text x="353" y="369" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.2" font-weight="700" fill="#365314">INSIDE: 07</text>
+<circle cx="445" cy="348" r="6" fill="#4ADE80" stroke="#166534" stroke-width="1.4"/>
+<text x="456" y="351" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="7.5" font-weight="700" fill="#DCFCE7">D4</text>
+<circle cx="445" cy="368" r="6" fill="#F87171" stroke="#991B1B" stroke-width="1.4"/>
+<text x="456" y="371" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="7.5" font-weight="700" fill="#FEE2E2">D5</text>
+<text x="375" y="388" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#ECFDF5">16×2 LCD (Padded, No Flicker) + LEDs</text>
+<rect x="514" y="138" width="90" height="104" rx="9" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4" filter="url(#shadow-sm)"/>
+<text x="559" y="153" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.2" font-weight="800" fill="#991B1B">LEVEL SHIFT</text>
+<line x1="518" y1="173" x2="525.0" y2="173" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="563.0" y1="173" x2="570" y2="173" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="525.0" y="165.0" width="38" height="16" rx="6" fill="#FDE68A" stroke="#92400E" stroke-width="1.5" filter="url(#shadow-sm)"/>
+<rect x="530.4" y="166.0" width="4.4" height="14" fill="#78350F"/>
+<rect x="536.5" y="166.0" width="4.4" height="14" fill="#0F172A"/>
+<rect x="542.6" y="166.0" width="4.4" height="14" fill="#DC2626"/>
+<rect x="552.4" y="166.0" width="4.4" height="14" fill="#EAB308"/>
+<text x="544" y="191" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="7.8" font-weight="700" fill="#0F172A">1 kΩ</text>
+<line x1="570" y1="173" x2="604" y2="173" stroke="#0D9488" stroke-width="2.2"/>
+<circle cx="578" cy="173" r="3.2" fill="#0F172A"/>
+<line x1="578" y1="173" x2="578" y2="180.0" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="578" y1="212.0" x2="578" y2="219" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="570.0" y="180.0" width="16" height="32" rx="6" fill="#FDE68A" stroke="#92400E" stroke-width="1.5" filter="url(#shadow-sm)"/>
+<rect x="571.0" y="184.2" width="14" height="4.4" fill="#DC2626"/>
+<rect x="571.0" y="189.3" width="14" height="4.4" fill="#0F172A"/>
+<rect x="571.0" y="194.4" width="14" height="4.4" fill="#DC2626"/>
+<rect x="571.0" y="202.8" width="14" height="4.4" fill="#EAB308"/>
+<text x="555" y="206" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="7.8" font-weight="700" fill="#0F172A">2 kΩ</text>
+<line x1="578" y1="217" x2="578" y2="227" stroke="#334155" stroke-width="2"/><line x1="565" y1="227" x2="591" y2="227" stroke="#334155" stroke-width="2.4" stroke-linecap="round"/><line x1="569.5" y1="232" x2="586.5" y2="232" stroke="#334155" stroke-width="2" stroke-linecap="round"/><line x1="574" y1="237" x2="582" y2="237" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<text x="542" y="232" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.0" font-weight="800" fill="#0F766E">3.33V</text>
+<rect x="636" y="134" width="170" height="152" rx="10" fill="#1E293B" stroke="#0F172A" stroke-width="2" filter="url(#shadow)"/>
+<circle cx="646" cy="144" r="3.8" fill="#F1F5F9" stroke="#FBBF24" stroke-width="1.6"/>
+<circle cx="796" cy="144" r="3.8" fill="#F1F5F9" stroke="#FBBF24" stroke-width="1.6"/>
+<circle cx="646" cy="276" r="3.8" fill="#F1F5F9" stroke="#FBBF24" stroke-width="1.6"/>
+<circle cx="796" cy="276" r="3.8" fill="#F1F5F9" stroke="#FBBF24" stroke-width="1.6"/>
+<rect x="644" y="154" width="154" height="122" rx="5" fill="none" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="4 3"/>
+<path d="M703.0 149 V140 H709.0 V149 H715.0 V140 H721.0 V149 H727.0 V140 H733.0 V149 H739.0" fill="none" stroke="#FBBF24" stroke-width="1.6"/>
+<text x="721.0" y="204.0" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF">NodeMCU</text>
+<text x="721.0" y="218.0" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.6" font-weight="600" fill="#E2E8F0">ESP8266 · 3.3V Wi-Fi</text>
+<circle cx="636" cy="173" r="4.5" fill="#FBBF24" stroke="#78350F" stroke-width="1.2"/>
+<text x="645" y="176.2" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FEF9C3">RX</text>
+<circle cx="636" cy="260" r="4.5" fill="#FBBF24" stroke="#78350F" stroke-width="1.2"/>
+<text x="645" y="263.2" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FEF9C3">GND</text>
+<circle cx="806" cy="160" r="4.5" fill="#FBBF24" stroke="#78350F" stroke-width="1.2"/>
+<text x="797" y="163.2" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FEF9C3">TLS</text>
+<circle cx="806" cy="210" r="4.5" fill="#FBBF24" stroke="#78350F" stroke-width="1.2"/>
+<text x="797" y="213.2" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FEF9C3">HTTP</text>
+<circle cx="806" cy="260" r="4.5" fill="#FBBF24" stroke="#78350F" stroke-width="1.2"/>
+<text x="797" y="263.2" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FEF9C3">API</text>
+<text x="721" y="242" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#CBD5E1">3.3V RX Line Parser</text>
+<text x="721" y="256" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#CBD5E1">Auto Wi-Fi Reconnect</text>
+<rect x="846" y="114" width="190" height="282" rx="12" fill="#F5F3FF" fill-opacity="0.35" stroke="#7C3AED" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="860" y="104" width="120.60000000000001" height="20" rx="10" fill="url(#g-violet)" filter="url(#shadow-sm)"/>
+<text x="920.3" y="117.5" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.2" font-weight="700" fill="#FFFFFF" letter-spacing="0.6">CLOUD &amp; ALERTS</text>
+<rect x="860" y="134" width="162" height="72" rx="10" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.5" filter="url(#shadow)"/>
+<path d="M 860.5 143 Q 860.5 134.5 869 134.5 L 1013 134.5 Q 1021.5 134.5 1021.5 143 L 1021.5 159 L 860.5 159 Z" fill="url(#g-red)"/>
+<g transform="translate(869.0,138.5) scale(1.000)"><rect x="2" y="3.5" width="12" height="9" rx="1.4" fill="none" stroke="#FFFFFF" stroke-width="1.4"/><path d="M2.5 4.2L8 8.8l5.5-4.6" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"/></g>
+<text x="890" y="150.6" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="700" fill="#FFFFFF">Gmail SMTP</text>
+<rect x="861" y="159" width="160" height="46" rx="9" fill="#FEF2F2" fill-opacity="0.42"/>
+<text x="941.0" y="178.0" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#991B1B">Batched every 10 s</text>
+<text x="941.0" y="194.0" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="500" fill="#334155">EMailSender TLS</text>
+<rect x="860" y="222" width="162" height="72" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" filter="url(#shadow)"/>
+<path d="M 860.5 231 Q 860.5 222.5 869 222.5 L 1013 222.5 Q 1021.5 222.5 1021.5 231 L 1021.5 247 L 860.5 247 Z" fill="url(#g-emerald)"/>
+<g transform="translate(869.0,226.5) scale(1.000)"><circle cx="8" cy="8" r="5.8" fill="none" stroke="#FFFFFF" stroke-width="1.4"/><ellipse cx="8" cy="8" rx="2.6" ry="5.8" fill="none" stroke="#FFFFFF" stroke-width="1.2"/><line x1="2.2" y1="8" x2="13.8" y2="8" stroke="#FFFFFF" stroke-width="1.2"/></g>
+<text x="890" y="238.6" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="700" fill="#FFFFFF">Web Dashboard</text>
+<rect x="861" y="247" width="160" height="46" rx="9" fill="#ECFDF5" fill-opacity="0.42"/>
+<text x="941.0" y="266.0" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#065F46">visitor-counter.local</text>
+<text x="941.0" y="282.0" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="500" fill="#334155">/ &amp; /status.json</text>
+<rect x="860" y="310" width="162" height="72" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.5" filter="url(#shadow)"/>
+<path d="M 860.5 319 Q 860.5 310.5 869 310.5 L 1013 310.5 Q 1021.5 310.5 1021.5 319 L 1021.5 335 L 860.5 335 Z" fill="url(#g-violet)"/>
+<g transform="translate(869.0,314.5) scale(1.000)"><path d="M4.5 12.5h7.3a2.6 2.6 0 0 0 .3-5.2A3.6 3.6 0 0 0 5.3 6 2.8 2.8 0 0 0 4.5 12.5z" fill="none" stroke="#FFFFFF" stroke-width="1.4"/></g>
+<text x="890" y="326.6" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="700" fill="#FFFFFF">ThingSpeak Cloud</text>
+<rect x="861" y="335" width="160" height="46" rx="9" fill="#F5F3FF" fill-opacity="0.42"/>
+<text x="941.0" y="354.0" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#4C1D95">Optional HTTP API</text>
+<text x="941.0" y="370.0" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="500" fill="#334155">Rate-limited 16 s</text>
+<path d="M 206 173 L 270 173" fill="none" stroke="#D97706" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#arr-amber)"/>
+<path d="M 206 259 L 270 259" fill="none" stroke="#EA580C" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#arr-orange)"/>
+<path d="M 375 302 L 375 330" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#arr-emerald)"/>
+<path d="M 480 173 L 518 173" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#arr-blue)"/>
+<rect x="476.8" y="117.8" width="40.5" height="16.4" rx="8.2" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1" filter="url(#shadow-sm)"/>
+<text x="497.0" y="128.9" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="8.4" font-weight="700" fill="#1D4ED8">5V TX</text>
+<path d="M 604 173 L 636 173" fill="none" stroke="#0D9488" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#arr-teal)"/>
+<rect x="602.0" y="117.8" width="36.0" height="16.4" rx="8.2" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.1" filter="url(#shadow-sm)"/>
+<text x="620.0" y="128.9" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="8.4" font-weight="700" fill="#0F766E">9600</text>
+<path d="M 480 286 L 502 286 L 502 260 L 636 260" fill="none" stroke="#334155" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" stroke-dasharray="6 4"/>
+<rect x="529.2" y="266.9" width="65.7" height="16.2" rx="8.1" fill="#FFFFFF" stroke="#64748B" stroke-width="1.1" filter="url(#shadow-sm)"/>
+<text x="562.0" y="277.9" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="700" fill="#334155">Common GND</text>
+<path d="M 806 160 L 832 160 L 832 170 L 860 170" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#arr-red)"/>
+<path d="M 806 210 L 832 210 L 832 258 L 860 258" fill="none" stroke="#059669" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#arr-emerald)"/>
+<path d="M 806 260 L 832 260 L 832 346 L 860 346" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#arr-violet)"/>
+<rect x="22" y="421" width="1016" height="34" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" filter="url(#shadow-sm)"/>
+<line x1="38" y1="438.0" x2="60" y2="438.0" stroke="#D97706" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="60" cy="438.0" r="2.8" fill="#D97706"/>
+<text x="67" y="441.5" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#334155">5V Sensor Logic</text>
+<line x1="179.75" y1="438.0" x2="201.75" y2="438.0" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="201.75" cy="438.0" r="2.8" fill="#2563EB"/>
+<text x="208.75" y="441.5" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#334155">5V UART TX (D1)</text>
+<line x1="321.5" y1="438.0" x2="343.5" y2="438.0" stroke="#0D9488" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="343.5" cy="438.0" r="2.8" fill="#0D9488"/>
+<text x="350.5" y="441.5" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#334155">3.33V Shifted RX</text>
+<line x1="469.3" y1="438.0" x2="491.3" y2="438.0" stroke="#334155" stroke-width="2.4" stroke-dasharray="4 3" stroke-linecap="round"/>
+<text x="497.3" y="441.5" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#334155">Common GND</text>
+<line x1="579.8" y1="438.0" x2="601.8" y2="438.0" stroke="#DC2626" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="601.8" cy="438.0" r="2.8" fill="#DC2626"/>
+<text x="608.8" y="441.5" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#334155">TLS Email</text>
+<line x1="685.25" y1="438.0" x2="707.25" y2="438.0" stroke="#059669" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="707.25" cy="438.0" r="2.8" fill="#059669"/>
+<text x="714.25" y="441.5" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#334155">Local HTTP</text>
+<line x1="796.75" y1="438.0" x2="818.75" y2="438.0" stroke="#7C3AED" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="818.75" cy="438.0" r="2.8" fill="#7C3AED"/>
+<text x="825.75" y="441.5" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#334155">Cloud Telemetry</text>
 </svg>
